@@ -1,0 +1,20 @@
+# Backup and temporary files
+*.bak
+*.tmp
+*~
+*.swp
+*.swo
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# VS Code local configuration
+.vscode/
+
+# Local environment and secret configuration
+.env
+.env.*
