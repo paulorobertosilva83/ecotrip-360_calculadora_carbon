@@ -89,6 +89,8 @@ A ordem abaixo é a sequência registrada nas solicitações de construção do 
 6. `js/calculator.js` — motor de cálculo.
 7. `js/ui.js` — apresentação dos resultados e comparação.
 8. `js/app.js` — integração do formulário, eventos e validação.
+9. P08 — testes integrados, verificações visuais e refinamento.
+10. P09 — documentação master do projeto.
 
 ### Ordem de carregamento no navegador
 
@@ -122,6 +124,12 @@ As solicitações de desenvolvimento também delimitaram arquivos, requisitos t�
 A imagem abaixo é uma captura real da calculadora em navegador local, com o exemplo Joinville–Curitiba de 130 km e o resultado de carro. Ela documenta o candidato local observado na captura; não é evidência de que essa mesma versão esteja publicada.
 
 ![Captura local da calculadora EcoTrip 360: Joinville a Curitiba, 130 km, carro, 15,6 kg de CO₂, comparação dos quatro transportes e estimativa hipotética de R$ 1,56](assets/screenshots/calculadora-joinville-curitiba.png)
+
+As capturas responsivas abaixo também foram realizadas na aplicação local; elas documentam a apresentação em celular e desktop, não são uma promessa de disponibilidade da PWA em produção.
+
+![Captura real da calculadora EcoTrip 360 em viewport móvel, com resultado Joinville–Curitiba](assets/screenshots/calculadora-mobile-joinville-curitiba.png)
+
+![Captura real da calculadora EcoTrip 360 em viewport desktop, com resultado Joinville–Curitiba](assets/screenshots/calculadora-desktop-joinville-curitiba.png)
 
 ## Executar localmente
 
