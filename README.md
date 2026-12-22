@@ -1,111 +1,98 @@
-# EcoTrip 360 - Calculadora de Emissão de CO₂
+# EcoTrip 360 — Calculadora de emissão de CO₂
 
-Interface web educacional para estimar e comparar as emissões de CO₂ de uma viagem a partir de uma origem, um destino e um meio de transporte.
+Aplicação web educacional para estimar e comparar as emissões de CO₂ de viagens rodoviárias entre cidades brasileiras.
 
-## Índice
+## Acesso
 
-- [Objetivo](#objetivo)
-- [Problema que resolve](#problema-que-resolve)
-- [Funcionalidades](#funcionalidades)
-- [Tecnologias](#tecnologias)
-- [Como utilizar](#como-utilizar)
-- [Como executar localmente](#como-executar-localmente)
-- [Arquitetura](#arquitetura)
-- [Estrutura dos arquivos](#estrutura-dos-arquivos)
-- [Formulas de calculo](#formulas-de-calculo)
-- [Fatores de emissao](#fatores-de-emissao)
-- [Conversao de kg para toneladas](#conversao-de-kg-para-toneladas)
-- [Estimativa do custo de compensacao](#estimativa-do-custo-de-compensacao)
-- [Limitacoes dos dados simulados](#limitacoes-dos-dados-simulados)
-- [Processo de desenvolvimento com GitHub Copilot](#processo-de-desenvolvimento-com-github-copilot)
-- [Prompts utilizados](#prompts-utilizados)
-- [Testes realizados](#testes-realizados)
-- [Evidencias visuais](#evidencias-visuais)
-- [Licenca](#licenca)
+- **GitHub Pages:** [abrir a calculadora](https://paulorobertosilva83.github.io/ecotrip-360_calculadora_carbon/)
+- **Repositório:** [paulorobertosilva83/ecotrip-360_calculadora_carbon](https://github.com/paulorobertosilva83/ecotrip-360_calculadora_carbon)
+
+Na verificação remota documentada em 21/12/2026, a página publicada respondeu normalmente, mas o manifest, o Service Worker e os ícones PWA ainda retornavam HTTP 404. Portanto, os recursos PWA existentes no código local são um **candidato não publicado**; este README não declara a PWA ativa em produção.
 
 ## Objetivo
 
-Permitir a consulta de uma distância entre cidades cadastradas, o calculo da emissão estimada de CO₂ e a comparação entre bicicleta, carro, ônibus e caminhão.
-
-Também apresenta uma conversão educacional da emissão em toneladas equivalentes e um custo hipotético de compensação.
-
-## Problema que resolve
-
-A aplicação ajuda o usuário a visualizar, para a mesma distância, a diferença aproximada de emissão entre os quatro meios de transporte disponíveis. Ela não representa uma certificação ambiental nem uma cotação real de mercado.
+Permitir que qualquer pessoa consulte uma rota cadastrada ou informe uma distância manual, calcule uma estimativa de emissão e compare quatro meios de transporte. A aplicação é demonstrativa: seus resultados não constituem inventário oficial de carbono, certificação ambiental ou cotação comercial.
 
 ## Funcionalidades
 
-- Autocomplete das 15 cidades cadastradas.
-- Busca de cidades sem distinguir maiúsculas, minúsculas ou acentos.
-- Seleção das cidades de origem e destino.
-- Uso automático de 46 rotas cadastradas em sentido direto ou inverso.
-- Campo de distância manual para pares de cidades sem rota cadastrada.
-- Seleção entre bicicleta, carro, ônibus e caminhão.
-- Cálculo integrado da viagem.
-- Comparação das emissões dos quatro transportes.
-- Destaque visual do transporte selecionado.
-- Destaque do transporte de menor emissão.
-- Conversão da emissão em toneladas de CO₂.
-- Estimativa em reais com preço hipotético.
-- Mensagens compreensíveis para entradas inválidas.
-- Limpeza de resultados anteriores em caso de erro.
-- Layout responsivo para desktop, tablet e celular.
-- Navegação por labels associados aos campos.
-
-## Tecnologias
-
-- HTML5
-- CSS3
-- JavaScript puro
-- `Intl.NumberFormat` para formatação em português brasileiro
-- HTTP estático local para desenvolvimento
-
-O projeto não utiliza frameworks, APIs externas ou dependências pagas.
+- Sugestões de cidades e busca sem distinção de maiúsculas, minúsculas ou acentos.
+- Base local de 15 cidades e 46 rotas rodoviárias simuladas, consultáveis nos dois sentidos.
+- Entrada manual de distância quando não existe uma rota cadastrada.
+- Cálculo para bicicleta, carro, ônibus e caminhão.
+- Comparação visual e em tabela para a mesma distância, com destaque do transporte escolhido e da menor emissão.
+- Conversão do resultado para toneladas equivalentes de CO₂.
+- Estimativa hipotética de custo de compensação em reais.
+- Validação de entradas e mensagens de erro.
+- Interface responsiva e sem dependências de execução externas.
 
 ## Como utilizar
 
-1. Informe a cidade de origem.
-2. Informe a cidade de destino.
-3. Selecione a distância manual apenas quando não houver rota cadastrada.
-4. Selecione um meio de transporte.
-5. Clique em **Calcular Emissão**.
-6. Consulte:
-   - distância da viagem;
-   - transporte selecionado;
-   - emissão em kg de CO₂;
-   - comparação entre os quatro transportes;
-   - toneladas equivalentes;
-   - custo estimado de compensação.
+1. Abra a [calculadora publicada](https://paulorobertosilva83.github.io/ecotrip-360_calculadora_carbon/).
+2. Informe a origem e o destino entre as cidades sugeridas.
+3. Use a distância preenchida pela rota cadastrada. Se o par não estiver na base, marque **Quero inserir a distância manualmente** e informe um valor maior que zero.
+4. Selecione bicicleta, carro, ônibus ou caminhão.
+5. Pressione **Calcular Emissão** para ver a emissão, a comparação dos transportes, a quantidade equivalente em toneladas e o custo hipotético.
 
-As cidades devem pertencer à base local. Origem e destino não podem ser iguais.
+Origem e destino devem ser diferentes. Uma distância manual não substitui uma rota já cadastrada.
 
-## Como executar localmente
+## Exemplo de cálculo
 
-Como o projeto usa scripts JavaScript estáticos, pode ser servido por um servidor HTTP local.
+Para Joinville → Curitiba, a distância simulada cadastrada é 130 km. Selecionando carro:
 
-Com Python disponível:
+| Transporte | Emissão estimada para 130 km |
+|---|---:|
+| Bicicleta | 0 kg de CO₂ |
+| Carro | 15,6 kg de CO₂ |
+| Ônibus | 10,4 kg de CO₂ |
+| Caminhão | 124,8 kg de CO₂ |
 
-```bash
-cd "G:\Meu Drive\carbon-calculator"
-python -m http.server 4173
-```
+O cálculo do carro é `130 km × 0,12 kg CO₂/km = 15,6 kg CO₂`. A conversão resulta em `15,6 ÷ 1000 = 0,0156 t CO₂`; ao preço estritamente hipotético de R$ 100/t, o resultado é `0,0156 × R$ 100 = R$ 1,56`.
 
-Depois, abra `http://127.0.0.1:4173/index.html`.
+## Fórmulas e fatores configurados
 
-Também é possível abrir o `index.html` diretamente em um navegador moderno, desde que os arquivos estejam juntos e o navegador permita a execução dos scripts locais.
-
-## Arquitetura
-
-Os arquivos seguem responsabilidades separadas:
+As fórmulas implementadas no motor são:
 
 ```text
-Dados locais -> Motor de cálculos -> Integracao da interface -> Interface HTML
-ROUTES_DATA / CONFIG -> EcoTripCalculator -> EcoTripApp / EcoTripUI -> index.html
+Emissão (kg CO₂) = distância (km) × fator do transporte (kg CO₂/km)
+Toneladas equivalentes (t CO₂) = emissão (kg CO₂) ÷ 1000
+Custo estimado (R$) = toneladas equivalentes × R$ 100 por tonelada
 ```
 
-### Ordem de carregamento
+| Meio de transporte | Fator didático configurado |
+|---|---:|
+| Bicicleta | 0,00 kg CO₂/km |
+| Carro | 0,12 kg CO₂/km |
+| Ônibus | 0,08 kg CO₂/km |
+| Caminhão | 0,96 kg CO₂/km |
 
-Os scripts são carregados nesta ordem pelo `index.html`:
+Os fatores estão em `js/config.js`. A conversão usa 1.000 kg por tonelada; o preço de R$ 100 por tonelada também é uma configuração didática.
+
+## Limitações dos dados simulados
+
+- As distâncias das 46 rotas são estimativas educacionais locais, não distâncias viárias verificadas em tempo real.
+- Os fatores são simplificados e não informam metodologia ou fonte de inventário certificada. Não modelam ocupação, combustível, eficiência, carga, relevo, trânsito ou condições da viagem.
+- O fator da bicicleta foi configurado como zero para esta comparação educativa; isso não é uma avaliação completa de impactos do ciclo de vida.
+- A estimativa de custo não é cotação, oferta de crédito ou prova de compensação de carbono.
+- O projeto usa uma base pequena e fixa; não consulta mapas, APIs ou serviços ambientais externos.
+
+Use os resultados apenas para fins didáticos e comparação aproximada.
+
+## Construção do projeto
+
+A ordem abaixo é a sequência registrada nas solicitações de construção do projeto; ela é diferente da ordem em que o navegador carrega os scripts:
+
+1. `index.html` — estrutura semântica da calculadora.
+2. `css/style.css` — identidade visual e layout responsivo.
+3. `index.html` e `css/style.css` — correção dos ícones dos transportes.
+4. `js/routes-data.js` — cidades e rotas locais.
+5. `js/config.js` — fatores e parâmetros.
+6. `js/calculator.js` — motor de cálculo.
+7. `js/ui.js` — apresentação dos resultados e comparação.
+8. `js/app.js` — integração do formulário, eventos e validação.
+
+### Ordem de carregamento no navegador
+
+O `index.html` carrega os scripts com `defer`, respeitando as dependências nesta ordem:
 
 1. `js/routes-data.js`
 2. `js/config.js`
@@ -113,244 +100,51 @@ Os scripts são carregados nesta ordem pelo `index.html`:
 4. `js/ui.js`
 5. `js/app.js`
 
-Os arquivos devem ser carregados nessa ordem porque `app.js` depende dos objetos globais definidos pelos módulos anteriores.
+Os arquivos PWA, incluindo manifest, Service Worker e ícones, foram acrescentados ao candidato local posteriormente. A existência desses arquivos no repositório não significa que tenham sido publicados nos domínios de produção.
 
-## Estrutura dos arquivos
+## Exemplo de prompt utilizado
 
-```text
-carbon-calculator/
-├── index.html
-├── README.md
-├── css/
-│   └── style.css
-└── js/
-    ├── routes-data.js
-    ├── config.js
-    ├── calculator.js
-    ├── ui.js
-    └── app.js
+Trecho do prompt inicial efetivamente utilizado para a criação da estrutura HTML:
+
+> “Construir a estrutura de uma calculadora de emissão de CO₂ para viagens.”
+
+As solicitações de desenvolvimento também delimitaram arquivos, requisitos técnicos e restrições por etapa, como criar somente o arquivo definido e não realizar deploy.
+
+## Tecnologias e participação do GitHub Copilot
+
+- HTML5 semântico, CSS3 e JavaScript puro.
+- `Intl.NumberFormat` para apresentação localizada de números.
+- Testes automatizados com o executor nativo `node:test`; Node.js é necessário para testes, não para executar a calculadora no navegador.
+- GitHub Copilot foi utilizado como assistente de desenvolvimento em etapas delimitadas: análise dos arquivos existentes, implementação, integração, testes e documentação. As instruções do projeto definiram o escopo e as restrições; testes e resultados devem ser conferidos antes de qualquer publicação.
+
+## Captura de tela
+
+A imagem abaixo é uma captura real da calculadora em navegador local, com o exemplo Joinville–Curitiba de 130 km e o resultado de carro. Ela documenta o candidato local observado na captura; não é evidência de que essa mesma versão esteja publicada.
+
+![Captura local da calculadora EcoTrip 360: Joinville a Curitiba, 130 km, carro, 15,6 kg de CO₂, comparação dos quatro transportes e estimativa hipotética de R$ 1,56](assets/screenshots/calculadora-joinville-curitiba.png)
+
+## Executar localmente
+
+Com Python instalado, inicie um servidor HTTP estático na raiz do repositório:
+
+```powershell
+python -m http.server 4173
 ```
 
-Arquivos de backup criados em missões anteriores não fazem parte da execução da aplicação.
+Abra `http://127.0.0.1:4173/`. Para executar os testes do motor:
 
-### Responsabilidade dos módulos
-
-| Arquivo | Responsabilidade |
-|---|---|
-| `index.html` | Estrutura, formulário, resultados, comparação e créditos |
-| `css/style.css` | Estilos responsivos e classes BEM |
-| `js/routes-data.js` | 15 cidades e 46 pares de rotas |
-| `js/config.js` | Transportes, fatores de emissão e parâmetros de créditos |
-| `js/calculator.js` | Motor global `EcoTripCalculator` |
-| `js/ui.js` | Interface global `EcoTripUI` |
-| `js/app.js` | Inicialização, eventos, validação e integração |
-
-## Fórmulas de cálculo
-
-### Emissão de CO₂
-
-```text
-Emissão (kg de CO₂) = distância (km) × fator do transporte (kg CO₂/km)
+```powershell
+node --test tests/verify.mjs
 ```
 
-Exemplo real de carro em Joinville → Curitiba:
+Para verificar a lista permitida de arquivos do candidato de publicação:
 
-```text
-130 km × 0,12 kg CO₂/km = 15,6 kg de CO₂
+```powershell
+node tools/prepare-site.mjs
 ```
 
-### Comparação
-
-O motor fornece separadamente os resultados dos quatro transportes e identifica o menor valor:
-
-```text
-comparação = {
-  bicicleta,
-  carro,
-  ônibus,
-  caminhão,
-  menor emissão
-}
-```
-
-A interface apresenta esses valores prontos sem recalcular emissões.
-
-## Fatores de emissão
-
-Os fatores existentes em `CONFIG.emissions.factorsKgCO2PerKm` são didáticos e simplificados:
-
-| Transporte | Identificador | Fator configurado |
-|---|---|---|
-| Bicicleta | `bicycle` | `0,00 kg CO₂/km` |
-| Carro | `car` | `0,12 kg CO₂/km` |
-| Ônibus | `bus` | `0,08 kg CO₂/km` |
-| Caminhão | `truck` | `0,96 kg CO₂/km` |
-
-Os valores correspondem ao identificador do transporte conforme configurado no projeto. Não são fatores ambientais certificados e não representam necessariamente emissões por passageiro.
-
-Exemplo para uma distância de 130 km:
-
-| Transporte | Emissão |
-|---|---:|
-| Bicicleta | 0,0 kg CO₂ |
-| Carro | 15,6 kg CO₂ |
-| Ônibus | 10,4 kg CO₂ |
-| Caminhão | 124,8 kg CO₂ |
-
-## Conversão de kg para toneladas
-
-```text
-Toneladas de CO₂ = emissão em kg ÷ 1000
-```
-
-O valor `1000` vem de `CONFIG.carbonCredits.kilogramsPerTonne`.
-
-Exemplo:
-
-```text
-1000 kg ÷ 1000 = 1 tonelada de CO₂
-```
-
-Para uma viagem de carro de 130 km:
-
-```text
-15,6 kg ÷ 1000 = 0,0156 toneladas de CO₂
-```
-
-Essa conversão é equivalente à unidade; não transforma o resultado em quantidade de créditos certificados.
-
-## Estimativa do custo de compensação
-
-```text
-Custo estimado = toneladas de CO₂ × preço hipotético por tonelada
-```
-
-A configuração atual define:
-
-- conversão: 1000 kg por tonelada;
-- preço hipotético: R$ 100 por tonelada.
-
-Exemplo:
-
-```text
-1000 kg × (R$ 100 ÷ 1000 kg) = R$ 100
-```
-
-Para a viagem de carro de 130 km:
-
-```text
-0,0156 toneladas × R$ 100 = R$ 1,56
-```
-
-A interface mantém o preço identificado como **hipotético**. Não representa cotação comercial, certificado ou oferta real.
-
-## Limitações dos dados simulados
-
-- As distâncias são estimativas educacionais simuladas.
-- A base contém 15 cidades e 46 rotas cadastradas.
-- As rotas podem ser utilizadas nos dois sentidos.
-- Os fatores de emissão são simplificados e não possuem certificação ambiental.
-- O fator não contempla dados reais por passageiro, eficiência energética, combustível, carga ou condições de uso.
-- O custo é hipotético e não representa um mercado ou serviço real.
-- O projeto não usa dados geográficos externos.
-
-## Processo de desenvolvimento com GitHub Copilot
-
-O projeto foi desenvolvido em missões sequenciais:
-
-1. Auditoria da estrutura e compatibilidade.
-2. Correção pontual do motor de cálculos.
-3. Verificação independente do motor.
-4. Implementação da interface `ui.js`.
-5. Integração da aplicação em `app.js`.
-6. Testes integrados e refinamento.
-7. Documentação master neste README.
-
-Os arquivos existentes foram preservados e alterações foram tratadas individualmente. Backups foram mantidos quando aplicável.
-
-## Prompts utilizados
-
-Os seguintes tipos de instruções orientaram o desenvolvimento:
-
-- auditar a estrutura existente sem modificar arquivos;
-- corrigir somente problemas pontuais do motor;
-- verificar independentemente os resultados numéricos;
-- implementar exclusivamente `js/ui.js`;
-- integrar o formulário exclusivamente em `js/app.js`;
-- executar testes integrados em navegador;
-- documentar somente funcionalidades reais.
-
-Os prompts completos foram usados durante as respectivas missões P05 a P09.
-
-## Testes realizados
-
-### Motor de cálculos
-
-Na P05-R03 foram executadas 12 verificações independentes:
-
-- 12 PASS;
-- 0 FAIL;
-- 0 BLOCKED;
-- 0 NOT RUN.
-
-Casos principais:
-
-- Joinville → Curitiba: 130 km;
-- rota inversa: 130 km;
-- carro: 15,6 kg CO₂;
-- bicicleta: 0 kg CO₂;
-- ônibus: 10,4 kg CO₂;
-- caminhão: 124,8 kg CO₂;
-- 1000 kg: 1 tonelada;
-- custo de 1000 kg: R$ 100;
-- origem igual ao destino bloqueada;
-- transporte inválido rejeitado.
-
-### Interface
-
-Na P06 foram executadas 10 verificações da interface:
-
-- 10 PASS;
-- 0 FAIL.
-
-### Integração
-
-Na P07 foram executadas 11 verificações:
-
-- 11 PASS;
-- 0 FAIL.
-
-### Testes integrados P08
-
-Na matriz integrada realizada em navegador local:
-
-- 17 PASS;
-- 0 FAIL;
-- 0 BLOCKED;
-- 0 NOT RUN.
-
-Os testes verificaram inicialização, autocomplete, rotas direta e inversa, distância manual, erros, transporte, cálculo completo, comparação, créditos, limpeza, layout desktop e elementos básicos de acessibilidade.
-
-## Evidências visuais
-
-As verificações visuais P08 foram realizadas em navegador local nas larguras aproximadas:
-
-- desktop: 1440 px;
-- tablet: 768 px;
-- celular: 390 px.
-
-O projeto não define URLs ou imagens públicas neste README.
-
-Após a publicação em um repositório ou GitHub Pages, insira neste local:
-
-```markdown
-![Tela inicial](CAMINHO_DA_IMAGEM)
-![Resultado da calculadora](CAMINHO_DA_IMAGEM)
-![Comparacao responsiva](CAMINHO_DA_IMAGEM)
-```
-
-Substitua `CAMINHO_DA_IMAGEM` pelos caminhos reais das capturas adicionadas ao repositório.
+O script de preparação publica somente os caminhos explicitamente listados em `tools/prepare-site.mjs`; a captura documental deste README não faz parte dessa lista.
 
 ## Licença
 
-Nenhuma licença foi definida no projeto. Até que uma licença seja explicitamente escolhida e adicionada pelo responsável, os termos de uso não estão definidos neste repositório.
+Este repositório não declara uma licença de software. A ausência de licença não concede permissões adicionais de uso ou redistribuição.
